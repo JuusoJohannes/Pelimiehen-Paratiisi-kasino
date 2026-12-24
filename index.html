@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010"><title>Pelimiehen Paratiisi</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="mark">♠</span><span>PELIMIEHEN <b>PARATIISI</b></span></a><div class="topright"><span class="balance" id="balance">0 PP</span><button class="small" id="authOpen">Kirjaudu</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">TERVETULOA PELIPÖYTIIN</div><h1>Onnenpyörä<br><em>odottaa.</em></h1><p>Valitse peli, aseta panos ja kokeile onneasi.</p><div class="hero-actions"><button class="primary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Tutustu peleihin</button><span class="live">● PELIT AUKI</span></div></section>
+<section class="stats"><div><small>PELAAJAN SALDO</small><strong id="statBalance">1 000 PP</strong></div><div><small>PELATTUJA KIERROKSIA</small><strong id="rounds">0</strong></div><div><small>VOITTOJA</small><strong id="wins">0</strong></div></section>
+<section id="games"><div class="section-head"><div><div class="eyebrow">PELIVALIKOIMA</div><h2>Valitse pelisi</h2></div><span class="count">06 PELIÄ</span></div><div class="grid">
+<article class="game" data-game="slots"><div class="game-icon">🎰</div><div><h3>Neon Slots</h3><p>Pyöräytä rullat ja tavoittele jättipottia.</p></div><button onclick="openGame('slots')">Pelaa <b>→</b></button></article>
+<article class="game" data-game="blackjack"><div class="game-icon">🃏</div><div><h3>Blackjack</h3><p>Pääse mahdollisimman lähelle lukua 21.</p></div><button onclick="openGame('blackjack')">Pelaa <b>→</b></button></article>
+<article class="game" data-game="roulette"><div class="game-icon">🎡</div><div><h3>Ruletti</h3><p>Valitse numero tai väri ja pyöräytä.</p></div><button onclick="openGame('roulette')">Pelaa <b>→</b></button></article>
+<article class="game" data-game="dice"><div class="game-icon">🎲</div><div><h3>Noppapeli</h3><p>Heitä noppaa ja katso tulos.</p></div><button onclick="openGame('dice')">Pelaa <b>→</b></button></article>
+<article class="game" data-game="coin"><div class="game-icon">🪙</div><div><h3>Kolikonheitto</h3><p>Kruuna vai klaava?</p></div><button onclick="openGame('coin')">Pelaa <b>→</b></button></article>
+<article class="game" data-game="plinko"><div class="game-icon">🔶</div><div><h3>Plinko</h3><p>Pudota kiekko ja katso mihin se osuu.</p></div><button onclick="openGame('plinko')">Pelaa <b>→</b></button></article>
+</div></section>
+<section class="history"><div class="section-head"><div><div class="eyebrow">TILANNE</div><h2>Viimeisimmät kierrokset</h2></div></div><div id="historyList" class="history-list">Ei vielä pelattuja kierroksia.</div></section>
+</main>
+<footer>PELIMIEHEN PARATIISI <span>•</span> Pelipisteet eivät ole rahaa, eikä niillä ole rahallista arvoa.</footer>
+<div class="modal hidden" id="gameModal"><div class="dialog"><button class="close" onclick="closeGame()">×</button><div class="eyebrow">PELIPÖYTÄ</div><h2 id="gameTitle">Peli</h2><div id="gameArea"></div></div></div>
+<div class="modal hidden" id="authModal"><div class="dialog"><button class="close" onclick="closeAuth()">×</button><div class="eyebrow">PELAAJATILI</div><h2 id="authTitle">Kirjaudu sisään</h2><p class="muted">Tallenna pelaajaprofiilisi tällä laitteella.</p><form id="authForm"><label>Sähköposti<input type="email" id="email" required placeholder="nimi@esimerkki.fi"></label><label>Salasana<input type="password" id="password" required minlength="6" placeholder="Vähintään 6 merkkiä"></label><button class="primary full" type="submit">Jatka</button></form><button class="textbtn" id="switchAuth">Luo uusi tili</button><p class="tiny" id="authMsg">Tämä demotili tallentuu selaimeen. Oikea verkkokirjautuminen vaatii Supabase-asetukset.</p></div></div>
+<script src="script.js"></script>
+</body></html>
